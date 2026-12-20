@@ -88,8 +88,8 @@ body::before {
 /* ─── Footer ─── */
 .site-footer {
   border-top: 1px solid var(--rule);
-  padding: 28px 0;
-  font-size: 12px;
+  padding: 24px 0;
+  font-size: 11px;
   color: var(--fg-ghost);
   letter-spacing: .03em;
   margin-top: auto;
@@ -103,7 +103,7 @@ body::before {
   padding: 0 48px;
 }
 .footer-inner a { transition: color .3s; }
-.footer-legal { font-size: 11px; color: var(--fg-ghost); letter-spacing: .02em; }
+.footer-cin { opacity: .7; }
 .footer-inner a:hover { color: var(--fg-dim); }
 
 /* ─── Buttons ─── */
@@ -143,7 +143,8 @@ body::before {
 @media(max-width: 768px) {
   .nav-inner, .footer-inner { padding: 0 24px; }
   .nav-links { gap: 20px; font-size: 12px; }
-  .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+  .footer-inner { flex-direction: column; gap: 6px; text-align: center; }
+  .footer-cin { display: block; }
 }
 
 /* ─── Extracted Styled JSX ─── */

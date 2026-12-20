@@ -34,12 +34,7 @@ export default function RootLayout({
 
         <footer className="site-footer">
           <div className="footer-inner">
-            <div>
-              <div>InquisLab © 2026</div>
-              <div className="footer-legal">
-                Inquis Research Labs Private Limited · CIN U62013TS2026PTC215765 · Hanamkonda, Warangal 506001, Telangana, India
-              </div>
-            </div>
+            <span>© 2026 Inquis Research Labs Pvt. Ltd.<span className="footer-cin"> · CIN U62013TS2026PTC215765</span></span>
             <Link href="mailto:careers@inquislab.com">careers@inquislab.com</Link>
           </div>
         </footer>
