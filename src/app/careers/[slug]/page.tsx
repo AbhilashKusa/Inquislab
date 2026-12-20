@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = projectsData.find((p) => p.id === slug);
   const name = job?.title ?? project?.title;
   if (!name) return {};
-  const title = job ? `${name} | Careers` : `${name} | Careers`;
+  const title = `${name} | InquisLab Careers`;
   const description = job ? `${job.title} at InquisLab. ${job.location}, ${job.type}.` : `${name} at InquisLab. Open roles, remote across India.`;
-  return { title, description, openGraph: { title: `${title} | InquisLab`, description } };
+  return { title: { absolute: title }, description, openGraph: { title, description, images: ['/og-logo.png'] } };
 }
 
 export default async function SlugPage({ params }: { params: Promise<{ slug: string }> }) {
