@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     title: 'InquisLab | AI Research Lab',
     description,
     url: 'https://www.inquislab.com',
-    images: [{ url: '/og-logo.png', width: 400, height: 400, alt: 'InquisLab' }],
+    images: [{ url: '/brand/og-1200x630.png', width: 1200, height: 630, alt: 'InquisLab' }],
   },
-  twitter: { card: 'summary', title: 'InquisLab | AI Research Lab', description, images: ['/og-logo.png'] },
+  twitter: { card: 'summary_large_image', title: 'InquisLab | AI Research Lab', description, images: ['/brand/og-1200x630.png'] },
 };
 
 export default function RootLayout({

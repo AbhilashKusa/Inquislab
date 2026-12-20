@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!name) return {};
   const title = `${name} | InquisLab Careers`;
   const description = job ? `${job.title} at InquisLab. ${job.location}, ${job.type}.` : `${name} at InquisLab. Open roles, remote across India.`;
-  return { title: { absolute: title }, description, openGraph: { title, description, images: ['/og-logo.png'] } };
+  return { title: { absolute: title }, description, openGraph: { title, description, images: ['/brand/og-1200x630.png'] } };
 }
 
 export default async function SlugPage({ params }: { params: Promise<{ slug: string }> }) {
