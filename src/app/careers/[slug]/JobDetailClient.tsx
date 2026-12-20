@@ -144,6 +144,10 @@ export function JobDetailClient({ job }: { job: Job }) {
                 {isSubmitting ? 'Sending Application...' : 'Submit Application →'}
               </button>
 
+              <p style={{ fontSize: '12px', opacity: 0.6, marginTop: '16px' }}>
+                We use your details only to review your application. Email careers@inquislab.com to have them deleted.
+              </p>
+
               {status && (
                 <div className={`${styles.statusMessage} ${status.success ? styles.success : styles.error}`}>
                   {status.message}

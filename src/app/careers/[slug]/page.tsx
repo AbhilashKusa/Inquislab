@@ -12,6 +12,18 @@ export function generateStaticParams() {
 }
 
 import ErrorBoundary from '@/components/ErrorBoundary';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const job = jobsData.find((j) => j.id === slug);
+  const project = projectsData.find((p) => p.id === slug);
+  const name = job?.title ?? project?.title;
+  if (!name) return {};
+  const title = job ? `${name} | Careers` : `${name} | Careers`;
+  const description = job ? `${job.title} at InquisLab. ${job.location}, ${job.type}.` : `${name} at InquisLab. Open roles, remote across India.`;
+  return { title, description, openGraph: { title: `${title} | InquisLab`, description } };
+}
 
 export default async function SlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

@@ -3,15 +3,25 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+function esc(v: string | null | undefined): string {
+  return (v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+}
+
+function safeUrl(v: string | null | undefined): string {
+  const s = (v ?? '').trim();
+  return /^https?:\/\//i.test(s) ? esc(s) : '';
+}
+
 export async function submitApplication(formData: FormData) {
   try {
-    const name = formData.get('name') as string;
-    const email = formData.get('email') as string;
-    const linkedin = formData.get('linkedin') as string;
-    const github = formData.get('github') as string;
-    const notes = formData.get('notes') as string;
-    const jobId = formData.get('jobId') as string;
-    const jobTitle = formData.get('jobTitle') as string;
+    const rawName = (formData.get('name') as string) || '';
+    const email = esc(formData.get('email') as string);
+    const linkedin = safeUrl(formData.get('linkedin') as string);
+    const github = safeUrl(formData.get('github') as string);
+    const notes = esc(formData.get('notes') as string);
+    const jobTitleRaw = (formData.get('jobTitle') as string) || '';
+    const name = esc(rawName);
+    const jobTitle = esc(jobTitleRaw);
     const file = formData.get('resume') as File;
 
     const fileBuffer = file ? Buffer.from(await file.arrayBuffer()) : null;
@@ -57,8 +67,8 @@ export async function submitApplication(formData: FormData) {
     const { data, error } = await resend.emails.send({
       from: 'InquisLab <system@inquislab.com>',
       to: 'careers@inquislab.com',
-      subject: `[Application] ${jobTitle} — ${name}`,
-      replyTo: email,
+      subject: `[Application] ${jobTitleRaw} | ${rawName}`.replace(/[\r\n]/g, ' '),
+      replyTo: (formData.get('email') as string) || undefined,
       html: htmlContent,
       attachments: fileBuffer ? [
         {

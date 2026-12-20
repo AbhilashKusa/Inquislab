@@ -4,7 +4,7 @@ import HomePage from '../app/page';
 describe('HomePage', () => {
   it('renders the lab name', () => {
     render(<HomePage />);
-    expect(screen.getByText('InquisLabs Research')).toBeInTheDocument();
+    expect(screen.getByText('InquisLab')).toBeInTheDocument();
   });
 
   it('renders the core question', () => {

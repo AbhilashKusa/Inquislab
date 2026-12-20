@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg: #050505;
-  --fg: #f0f0f0;
+  --bg: #0B0B0C;
+  --fg: #F1F0EB;
   --fg-dim: #888;
   --fg-ghost: #555;
-  --accent: #d96c3a;
-  --accent-dim: #8a4322;
-  --accent-soft: rgba(217,108,58,.08);
+  --accent: #FF5A1F;
+  --accent-dim: #9a3713;
+  --accent-soft: rgba(255,90,31,.08);
   --rule: rgba(255,255,255,.06);
   --rule-hover: rgba(255,255,255,.14);
   --font: 'Poppins', system-ui, sans-serif;
@@ -73,6 +73,7 @@ body::before {
 }
 .logo:hover { color: var(--fg); }
 .logo span { color: var(--accent); }
+.logo img { display: block; height: 22px; width: auto; }
 .nav-links {
   display: flex;
   gap: 32px;
@@ -102,6 +103,7 @@ body::before {
   padding: 0 48px;
 }
 .footer-inner a { transition: color .3s; }
+.footer-legal { font-size: 11px; color: var(--fg-ghost); letter-spacing: .02em; }
 .footer-inner a:hover { color: var(--fg-dim); }
 
 /* ─── Buttons ─── */

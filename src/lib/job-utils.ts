@@ -24,9 +24,34 @@ export function validatePassword(password: string | null) {
   if (password !== current) throw new Error('Invalid controller password.');
 }
 
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+// Simple lockout: after 5 wrong passwords, refuse all attempts for 15 minutes.
+const MAX_FAILS = 5;
+const LOCK_MS = 15 * 60 * 1000;
+let failCount = 0;
+let lockedUntil = 0;
+
 export function isValidPassword(password: string | null): boolean {
   const current = getPassword();
-  return !!current && password === current;
+  if (!current) return false;
+  const now = Date.now();
+  if (now < lockedUntil) return false;
+  if (password && safeEqual(password, current)) {
+    failCount = 0;
+    return true;
+  }
+  failCount += 1;
+  if (failCount >= MAX_FAILS) {
+    lockedUntil = now + LOCK_MS;
+    failCount = 0;
+  }
+  return false;
 }
 
 export function buildJobFromForm(formData: FormData): Omit<Job, 'applyEmail' | 'applySubject' | 'applyBody'> & {

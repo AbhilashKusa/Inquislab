@@ -4,29 +4,29 @@
     "status": "Hiring",
     "projectNumber": "PROJECT 01",
     "title": "Industrial Automation",
-    "summary": "An AI research lab working vertically on industrial technology. We are deeply curious to see what curiosity does to humanity.",
+    "summary": "An AI research lab building software for industry. Remote roles across India.",
     "heroTag": "Project 01 · Research Lab",
-    "heroH1": "Vertical Industrial<br/><em>Automation.</em>",
-    "heroSub": "We are building the vertical layer for industrial autonomy. A research lab driven by the curiosity of what is possible when intelligence meets the physical world.",
+    "heroH1": "Industrial<br/><em>Automation.</em>",
+    "heroSub": "We build AI that helps industrial teams run their work better. Small team, real problems, fully remote.",
     "stripItems": [
       {
         "num": "01",
-        "title": "Vertical Focus",
-        "desc": "Deeply integrated AI research focused specifically on the complexities of industrial systems."
+        "title": "Focus",
+        "desc": "One industry, studied deeply."
       },
       {
         "num": "02",
-        "title": "Autonomy",
-        "desc": "Moving beyond simple control to true vertical autonomy for heavy industrial operations."
+        "title": "Ownership",
+        "desc": "You own your work from idea to launch."
       },
       {
         "num": "03",
         "title": "Curiosity",
-        "desc": "Driven by the fundamental question of how intelligent systems can reshape our physical reality."
+        "desc": "We ask why until the answer is clear."
       }
     ],
     "rolesTitle": "Open Roles",
-    "rolesSub": "Join us in building AI for industrial operations.",
+    "rolesSub": "Join us in building AI for industry.",
     "ctaPre": "How to apply",
     "ctaTitle": "Send us <em>something real.</em>",
     "ctaEmail": "careers@inquislab.com",
