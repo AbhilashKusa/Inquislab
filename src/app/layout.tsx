@@ -34,7 +34,7 @@ export default function RootLayout({
 
         <footer className="site-footer">
           <div className="footer-inner">
-            <span>© 2026 Inquis Research Labs Pvt. Ltd.<span className="footer-cin"> · CIN U62013TS2026PTC215765</span></span>
+            <span>© 2026 Inquis Research Labs Pvt. Ltd.<span className="footer-sep"> · </span><span className="footer-cin">CIN U62013TS2026PTC215765</span></span>
             <Link href="mailto:careers@inquislab.com">careers@inquislab.com</Link>
           </div>
         </footer>
