@@ -89,12 +89,12 @@
   },
   {
     "id": "software-engineer-full-stack",
-    "team": "Team 01 · Research & Engineering",
+    "team": "Team 01 · Product Engineering",
     "title": "Software Engineer (Full-Stack)",
     "location": "Remote · India",
     "type": "Full-time",
     "tags": [
-      "INR 15-25 LPA + equity"
+      "Work with founder"
     ],
     "summary": "InquisLab builds AI software for industrial teams. As a Software Engineer (Full-Stack), you will own end-to-end product features across our Next.js frontend, Python backend, data workflows, and AI integrations.",
     "sections": [
@@ -141,7 +141,7 @@
     ],
     "applyEmail": "careers@inquislab.com",
     "applySubject": "Software Engineer (Full-Stack) — Application",
-    "applyBody": "Please share:\n\n1. Your resume.\n2. One project you are proud of, ideally with a GitHub link.\n3. A short note on what you shipped and what you owned.\n\nNo cover letters required."
+    "applyBody": "Please share:\n\n1. Technical links you're proud of (GitHub, personal website, or a deployed project).\n2. A concise explanation of the most ambiguous technical problem you've recently solved.\n3. Why you are interested in InquisLab.\n\nNo cover letters required."
   },
   {
     "id": "marketing-ground",
