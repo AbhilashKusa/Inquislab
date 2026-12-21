@@ -12,6 +12,16 @@ const JOBS_PATH = 'src/data/jobs.json';
 const PROJECTS_PATH = 'src/data/projects.json';
 
 type Item = Job | Project;
+
+// Turn GitHub API errors into a message the admin can act on.
+function saveErrorMessage(err: unknown, fallback: string): string {
+  const status = (err as { status?: number })?.status;
+  if (status === 401) return 'Save failed: the GitHub token (GITHUB_PAT in Vercel) is invalid or expired. Create a new one and redeploy.';
+  if (status === 403 || status === 404) return 'Save failed: the GitHub token (GITHUB_PAT in Vercel) cannot write to AbhilashKusa/Inquislab. Give it Contents: Read and write on that repo, then redeploy.';
+  if (status === 409) return 'Save failed: the file changed at the same time. Reload the page and try again.';
+  const msg = (err as { message?: string })?.message;
+  return msg || fallback;
+}
 type ItemType = 'job' | 'project';
 
 function getFilePath(relativePath: string) {
@@ -87,8 +97,8 @@ async function publish(type: ItemType, formData: FormData) {
         await saveData(path, data, `Controller: Published ${type} "${newItem.title}"`);
         if (type === 'job') revalidatePath(`/careers/${newItem.id}`);
         return { success: true };
-    } catch (err: any) {
-        return { success: false, error: err.message || 'Failed to save data to GitHub.' };
+    } catch (err) {
+        return { success: false, error: saveErrorMessage(err, 'Failed to save data to GitHub.') };
     }
 }
 
@@ -111,8 +121,8 @@ async function update(type: ItemType, formData: FormData) {
         await saveData(path, data, `Controller: Updated ${type} "${updatedItem.title}"`);
         if (type === 'job') revalidatePath(`/careers/${updatedItem.id}`);
         return { success: true };
-    } catch (err: any) {
-        return { success: false, error: err.message || 'Failed to save update to GitHub.' };
+    } catch (err) {
+        return { success: false, error: saveErrorMessage(err, 'Failed to save update to GitHub.') };
     }
 }
 
@@ -133,8 +143,8 @@ async function del(type: ItemType, formData: FormData) {
     try {
         await saveData(path, data, `Controller: Deleted ${type} "${item.title}"`);
         return { success: true };
-    } catch (err: any) {
-        return { success: false, error: err.message || 'Failed to delete from GitHub.' };
+    } catch (err) {
+        return { success: false, error: saveErrorMessage(err, 'Failed to delete from GitHub.') };
     }
 }
 
