@@ -77,12 +77,13 @@ export default function AdminController() {
     return (
       <div className={styles.adminLogin}>
         <div className={styles.loginBox}>
-          <div className={styles.loginTag}>CONTROLLER</div>
-          <h1>Admin Access</h1>
+          <div className={styles.loginTag}>InquisLab admin</div>
+          <h1>Sign in</h1>
+          <p className={styles.loginHint}>Edit job posts and projects on the careers page.</p>
           <form onSubmit={handleLogin}>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter controller password" autoFocus />
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Admin password" autoComplete="current-password" aria-label="Admin password" autoFocus />
             <button type="submit" disabled={loading} className={`btn btn-primary ${styles.w100} ${styles.jcCenter}`}>
-              {loading ? 'Unlocking...' : 'Unlock'}
+              {loading ? 'Checking…' : 'Sign in'}
             </button>
             {status && <div className={styles.statusError}>{status}</div>}
           </form>
@@ -92,7 +93,7 @@ export default function AdminController() {
   }
 
   if (initialLoading) {
-    return <div className={styles.adminPage}><div className={styles.adminHeader}><h1>Loading...</h1></div></div>;
+    return <div className={styles.adminPage}><div className={styles.adminHeader}><h1>Loading…</h1></div></div>;
   }
 
   // ─── Job Handlers ───
@@ -190,24 +191,24 @@ export default function AdminController() {
       <div className={styles.adminPage}>
         <div className={styles.adminHeader}>
           <div className={styles.headerLeft}>
-            <h1>Controller</h1>
+            <h1>Admin</h1>
             <div className={styles.tabNav}>
               <button onClick={() => { setActiveTab('jobs'); setView('dashboard'); }} className={activeTab === 'jobs' ? styles.active : ''}>Jobs</button>
               <button onClick={() => { setActiveTab('projects'); setView('dashboard'); }} className={activeTab === 'projects' ? styles.active : ''}>Projects</button>
             </div>
           </div>
-          <button onClick={handleLogout} className={styles.logoutBtn}>Logout</button>
+          <button onClick={handleLogout} className={styles.logoutBtn}>Sign out</button>
         </div>
 
-        {status && <div className={`${styles.statusBanner} ${status.startsWith('✓') ? styles.success : styles.error}`}>{status}</div>}
+        {view === 'dashboard' && status && <div className={`${styles.statusBanner} ${status.startsWith('✓') ? styles.success : styles.error}`}>{status}</div>}
 
         {view === 'dashboard' && (
           <>
             <div className={styles.dashboardActions}>
               {activeTab === 'jobs' ? (
-                <button onClick={() => setView('create_job')} className="btn btn-primary">+ Post New Job</button>
+                <button onClick={() => setView('create_job')} className="btn btn-primary">+ New job</button>
               ) : (
-                <button onClick={() => setView('create_project')} className="btn btn-primary">+ Add New Project</button>
+                <button onClick={() => setView('create_project')} className="btn btn-primary">+ New project</button>
               )}
             </div>
 
@@ -217,20 +218,20 @@ export default function AdminController() {
                   <div key={job.id} className={styles.jobRow}>
                     <div className={styles.jobRowInfo}>
                       <h3>{job.title}</h3>
-                      <p>{job.team} · {job.location}</p>
+                      <p>{job.team} · {job.location}{job.tags?.[0] ? ` · ${job.tags[0]}` : ''}</p>
                     </div>
                     <div className={styles.jobRowActions}>
                       <button onClick={() => { setEditJob(job); setView('edit_job'); setStatus(''); }} className={`${styles.actionBtn} ${styles.edit}`}>Edit</button>
                       {deleteConfirm === job.id ? (
                         <div className={styles.confirmDelete}>
-                          <span>Delete?</span>
+                          <span>Delete for good?</span>
                           <button onClick={() => handleJobDelete(job.id)} className={`${styles.actionBtn} ${styles.danger}`} disabled={loading}>Yes</button>
                           <button onClick={() => setDeleteConfirm(null)} className={styles.actionBtn}>No</button>
                         </div>
                       ) : (
                         <button onClick={() => setDeleteConfirm(job.id)} className={`${styles.actionBtn} ${styles.delete}`}>Delete</button>
                       )}
-                      <a href={`/careers/${job.id}`} target="_blank" className={`${styles.actionBtn} ${styles.view}`}>View ↗</a>
+                      <a href={`/careers/${job.id}`} target="_blank" rel="noopener noreferrer" className={`${styles.actionBtn} ${styles.view}`}>Open ↗</a>
                     </div>
                   </div>
                 ))}
@@ -247,14 +248,14 @@ export default function AdminController() {
                       <button onClick={() => { setEditProject(proj); setView('edit_project'); setStatus(''); }} className={`${styles.actionBtn} ${styles.edit}`}>Edit</button>
                       {deleteConfirm === proj.id ? (
                         <div className={styles.confirmDelete}>
-                          <span>Delete?</span>
+                          <span>Delete for good?</span>
                           <button onClick={() => handleProjectDelete(proj.id)} className={`${styles.actionBtn} ${styles.danger}`} disabled={loading}>Yes</button>
                           <button onClick={() => setDeleteConfirm(null)} className={styles.actionBtn}>No</button>
                         </div>
                       ) : (
                         <button onClick={() => setDeleteConfirm(proj.id)} className={`${styles.actionBtn} ${styles.delete}`}>Delete</button>
                       )}
-                      <a href={`/careers/${proj.id}`} target="_blank" className={`${styles.actionBtn} ${styles.view}`}>View ↗</a>
+                      <a href={`/careers/${proj.id}`} target="_blank" rel="noopener noreferrer" className={`${styles.actionBtn} ${styles.view}`}>Open ↗</a>
                     </div>
                   </div>
                 ))}

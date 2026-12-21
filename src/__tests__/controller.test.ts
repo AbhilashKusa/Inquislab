@@ -84,10 +84,10 @@ describe('Job Form Building', () => {
 
       expect(job.title).toBe('New Role');
       expect(job.id).toBe('new-role');
-      expect(job.team).toBe('Team 01 · Product Engineering');
+      expect(job.team).toBe('Team 01 · Research & Engineering');
       expect(job.location).toBe('Remote · India');
       expect(job.type).toBe('Full-time');
-      expect(job.tags).toEqual(['Work with founder']);
+      expect(job.tags).toEqual(['Work with founders']);
     });
 
     it('should set apply email and subject correctly', () => {

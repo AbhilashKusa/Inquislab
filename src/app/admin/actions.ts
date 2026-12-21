@@ -39,6 +39,22 @@ function readData<T>(relativePath: string): T[] {
   }
 }
 
+// Read the newest copy from GitHub so back-to-back saves don't overwrite each other.
+async function readLatest<T>(relativePath: string): Promise<T[]> {
+  const token = process.env.GITHUB_PAT;
+  if (process.env.NODE_ENV === 'development' || !token) return readData<T>(relativePath);
+  try {
+    const octokit = new Octokit({ auth: token });
+    const { data } = await octokit.repos.getContent({ owner: REPO_OWNER, repo: REPO_NAME, path: relativePath });
+    if (!Array.isArray(data) && data.type === 'file' && 'content' in data) {
+      return JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+    }
+  } catch (err) {
+    console.error(`Could not read ${relativePath} from GitHub, using deployed copy`, err);
+  }
+  return readData<T>(relativePath);
+}
+
 async function saveData<T>(relativePath: string, data: T[], commitMessage: string) {
   const fileContent = JSON.stringify(data, null, 2);
 
@@ -85,7 +101,7 @@ async function publish(type: ItemType, formData: FormData) {
     if (!isValidPassword(pwd)) return { success: false, error: 'Invalid controller password.' };
 
     const path = type === 'job' ? JOBS_PATH : PROJECTS_PATH;
-    const data = readData<Item>(path);
+    const data = await readLatest<Item>(path);
     const newItem = type === 'job' ? buildJobFromForm(formData) : buildProjectFromForm(formData);
 
     if (data.some(item => item.id === newItem.id)) {
@@ -107,7 +123,7 @@ async function update(type: ItemType, formData: FormData) {
     if (!isValidPassword(pwd)) return { success: false, error: 'Invalid controller password.' };
 
     const path = type === 'job' ? JOBS_PATH : PROJECTS_PATH;
-    const data = readData<Item>(path);
+    const data = await readLatest<Item>(path);
     const itemId = formData.get('id')?.toString();
     const index = data.findIndex(item => item.id === itemId);
 
@@ -115,6 +131,14 @@ async function update(type: ItemType, formData: FormData) {
 
     const updatedItem = type === 'job' ? buildJobFromForm(formData) : buildProjectFromForm(formData);
     updatedItem.id = itemId!;
+    if (type === 'job') {
+      // Keep the apply email text the form does not edit.
+      const prev = data[index] as Job;
+      const next = updatedItem as Job;
+      if (prev.applyEmail) next.applyEmail = prev.applyEmail;
+      if (prev.applyBody) next.applyBody = prev.applyBody;
+      if (prev.applySubject && prev.title === next.title) next.applySubject = prev.applySubject;
+    }
     data[index] = updatedItem;
     
     try {
@@ -131,7 +155,7 @@ async function del(type: ItemType, formData: FormData) {
     if (!isValidPassword(pwd)) return { success: false, error: 'Invalid controller password.' };
 
     const path = type === 'job' ? JOBS_PATH : PROJECTS_PATH;
-    const data = readData<Item>(path);
+    const data = await readLatest<Item>(path);
     const itemId = formData.get('id')?.toString();
     const index = data.findIndex(item => item.id === itemId);
 
@@ -150,7 +174,7 @@ async function del(type: ItemType, formData: FormData) {
 
 // ─── JOBS ───
 export async function getJobs() {
-  return readData<Job>(JOBS_PATH);
+  return readLatest<Job>(JOBS_PATH);
 }
 
 export async function publishJob(formData: FormData) {
@@ -167,7 +191,7 @@ export async function deleteJob(formData: FormData) {
 
 // ─── PROJECTS ───
 export async function getProjects() {
-  return readData<Project>(PROJECTS_PATH);
+  return readLatest<Project>(PROJECTS_PATH);
 }
 
 export async function publishProject(formData: FormData) {

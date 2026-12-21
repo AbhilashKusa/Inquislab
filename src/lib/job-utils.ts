@@ -62,11 +62,11 @@ export function buildJobFromForm(formData: FormData): Omit<Job, 'applyEmail' | '
   const title = formData.get('title')?.toString() || 'New Role';
   return {
     id: formData.get('id')?.toString() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-    team: formData.get('team')?.toString() || 'Team 01 · Product Engineering',
+    team: formData.get('team')?.toString() || 'Team 01 · Research & Engineering',
     title,
     location: formData.get('location')?.toString() || 'Remote · India',
     type: formData.get('type')?.toString() || 'Full-time',
-    tags: [formData.get('tag')?.toString() || 'Work with founder'],
+    tags: [formData.get('tag')?.toString().trim() || 'Work with founders'],
     summary: formData.get('summary')?.toString() || '',
     sections: Array.from({ length: 4 }).map((_, i) => ({
       title: formData.get(`secTitle${i + 1}`)?.toString() || '',
