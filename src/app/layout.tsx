@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
+import SiteAnalytics from '@/components/SiteAnalytics';
 import SiteNav from '@/components/SiteNav';
 
 const description = 'InquisLab is an AI research lab building technology for industry. Remote roles across India.';
@@ -38,6 +39,7 @@ export default function RootLayout({
             <Link href="mailto:careers@inquislab.com">careers@inquislab.com</Link>
           </div>
         </footer>
+        <SiteAnalytics />
       </body>
     </html>
   );
