@@ -34,6 +34,7 @@ export default function HomePage() {
   }, []);
 
   return (
+    <>
     <div className={styles.homeContainer} ref={containerRef}>
       <div className={styles.philosophicalContent}>
         <span className={styles.labName}>InquisLab</span>
@@ -51,5 +52,18 @@ export default function HomePage() {
         </p>
       </div>
     </div>
+
+    <section className={styles.about} aria-labelledby="what-we-do">
+      <div className={styles.aboutInner}>
+        <h2 id="what-we-do">What we do</h2>
+        <p>
+          When industrial equipment stops, finding out why can take longer than the fix. InquisLab is building software that helps engineering teams find the cause faster, and shows the evidence behind it.
+        </p>
+        <p>
+          We are an early-stage company based in Telangana, India. To talk to us, write to <a href="mailto:admin@inquislab.com">admin@inquislab.com</a>.
+        </p>
+      </div>
+    </section>
+    </>
   );
 }

@@ -54,3 +54,38 @@
   color: #fff;
   font-weight: 400;
 }
+
+.about {
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  padding: 96px 24px;
+}
+
+.aboutInner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.about h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.about p {
+  font-size: 18px;
+  color: #c9c8c3;
+}
+
+.about p + p {
+  margin-top: 20px;
+}
+
+.about a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}

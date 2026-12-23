@@ -22,4 +22,10 @@ describe('HomePage', () => {
     expect(screen.getByText(/A relentless search for what/i)).toBeInTheDocument();
     expect(screen.getByText('matters')).toBeInTheDocument();
   });
+
+  it('says what the company does and how to reach it', () => {
+    render(<HomePage />);
+    expect(screen.getByRole('heading', { name: 'What we do' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'admin@inquislab.com' })).toHaveAttribute('href', 'mailto:admin@inquislab.com');
+  });
 });
